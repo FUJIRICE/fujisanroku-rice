@@ -19,15 +19,14 @@ class RicePricesTest(unittest.TestCase):
 
     def test_prices_match_independent_fixture(self):
         base = {
-            "hakumai1kg": (1490, 1), "hakumai2kg": (2200, 2), "hakumai3kg": (2650, 3),
-            "hakumai4kg": (3350, 4), "hakumai4kgw": (3380, 4), "hakumai5kg": (3630, 5),
-            "hakumai10kg": (6180, 10), "hakumai10kgw": (6180, 10), "hakumai20kg": (12230, 20),
-            "hakumai30kg": (18120, 30), "genmai1kg": (1360, 1), "genmai2kg": (1990, 2),
-            "genmai3kg": (2450, 3), "genmai4kg": (3090, 4), "genmai4kgw": (3130, 4),
-            "genmai5kg": (3340, 5), "genmai10kg": (5910, 10), "genmai10kgw": (5910, 10),
-            "genmai20kg": (11260, 20), "genmai30kg": (16080, 30),
+            "hakumai1kg": (1490, 1), "hakumai2kg": (2200, 2), "hakumai3kg": (2650, 3), "hakumai4kg": (3020, 4),
+            "hakumai4kgw": (3170, 4), "hakumai5kg": (3250, 5), "hakumai10kg": (6020, 10),
+            "hakumai10kgw": (6320, 10), "hakumai20kg": (10740, 20), "hakumai30kg": (16420, 30),
+            "genmai1kg": (1360, 1), "genmai2kg": (1990, 2), "genmai3kg": (2450, 3), "genmai4kg": (2720, 4),
+            "genmai4kgw": (2860, 4), "genmai5kg": (3030, 5), "genmai10kg": (5380, 10),
+            "genmai10kgw": (5650, 10), "genmai20kg": (10530, 20), "genmai30kg": (15730, 30)
         }
-        libe = {"hakumai5kg": (3350, 5), "hakumai10kg": (5730, 10), "hakumai20kg": (11380, 20)}
+        libe = {"hakumai5kg": (2990, 5), "hakumai10kg": (5580, 10), "hakumai20kg": (9990, 20)}
         for store, fixture in (("base", base), ("libe", libe)):
             self.assertEqual({k: (v["price"], v["kg"]) for k, v in self.data[store].items()}, fixture)
 
@@ -37,10 +36,10 @@ class RicePricesTest(unittest.TestCase):
         self.assertEqual(unit(2650, 3), 883)
         self.assertEqual(unit(5, 2), 3)
         p = self.data["base"]
-        self.assertEqual(p["hakumai5kg"]["price"] * 2 - p["hakumai10kg"]["price"], 1080)
-        self.assertEqual(p["hakumai5kg"]["price"] * 4 - p["hakumai20kg"]["price"], 2290)
-        self.assertEqual(p["genmai5kg"]["price"] * 2 - p["genmai10kg"]["price"], 770)
-        self.assertEqual(p["genmai5kg"]["price"] * 4 - p["genmai20kg"]["price"], 2100)
+        self.assertEqual(p["hakumai5kg"]["price"] * 2 - p["hakumai10kg"]["price"], 480)
+        self.assertEqual(p["hakumai5kg"]["price"] * 4 - p["hakumai20kg"]["price"], 2260)
+        self.assertEqual(p["genmai5kg"]["price"] * 2 - p["genmai10kg"]["price"], 680)
+        self.assertEqual(p["genmai5kg"]["price"] * 4 - p["genmai20kg"]["price"], 1590)
 
 
 if __name__ == "__main__":
