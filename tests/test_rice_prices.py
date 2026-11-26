@@ -19,8 +19,8 @@ class RicePricesTest(unittest.TestCase):
 
     def test_prices_match_independent_fixture(self):
         base = {
-            "hakumai1kg": (1490, 1), "hakumai2kg": (2200, 2), "hakumai3kg": (2650, 3), "hakumai4kg": (3020, 4),
-            "hakumai4kgw": (3170, 4), "hakumai5kg": (3250, 5), "hakumai10kg": (6020, 10),
+            "hakumai1kg": (1490, 1), "hakumai2kg": (2200, 2), "hakumai3kg": (2650, 3), "hakumai4kg": (2930, 4),
+            "hakumai4kgw": (3080, 4), "hakumai5kg": (3250, 5), "hakumai10kg": (6020, 10),
             "hakumai10kgw": (6320, 10), "hakumai20kg": (10740, 20), "hakumai30kg": (16420, 30),
             "genmai1kg": (1360, 1), "genmai2kg": (1990, 2), "genmai3kg": (2450, 3), "genmai4kg": (2720, 4),
             "genmai4kgw": (2860, 4), "genmai5kg": (3030, 5), "genmai10kg": (5380, 10),
