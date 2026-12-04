@@ -5,12 +5,15 @@
     <div class="rice-buy-grid">
       {{- range slice
         (dict "key" "hakumai5kg" "name" "白米 5kg" "note" "毎日1合なら約33日分。ご注文後に精米します。")
-        (dict "key" "hakumai10kg" "name" "白米 10kg" "note" "毎日2合なら約33日分。家族のお弁当にも。")
+        (dict "key" "hakumai10kg" "name" "白米 10kg（10kg×1袋）" "note" "毎日2合なら約33日分。家族のお弁当にも。")
+        (dict "key" "hakumai10kgw" "name" "白米 10kg 小分け（5kg×2袋）" "note" "価格はBASEの商品ページでご確認ください。" "priceOnBase" true)
         (dict "key" "genmai5kg" "name" "玄米 5kg" "note" "玄米で食べたい方、ご家庭で精米する方に。")
       }}
       <a class="rice-buy-card" href="/go/buy/base/site/home/{{ .key }}" target="_blank" rel="noopener">
         <strong>{{ .name }}</strong>
+        {{- if not .priceOnBase }}
         <span class="rice-buy-price">{{ partial "rice/amount.html" (dict "key" .key) }}<small>円</small></span>
+        {{- end }}
         <span class="rice-buy-note">{{ .note }}</span>
         <span class="rice-buy-cta">購入ページへ <span aria-hidden="true">↗</span></span>
       </a>

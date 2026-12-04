@@ -16,6 +16,7 @@
     {{- end }}
   {{- end }}
 {{- end }}
+{{- $featureURL := printf "https://www.youtube.com/watch?v=%s" $ytID }}
 {{- $defaultImg := "https://iwataya9.wordpress.com/wp-content/uploads/2025/11/img_2016.jpg" }}
 
 <!-- ========== HERO ========== -->
@@ -217,23 +218,22 @@
 </div>
 
 <!-- ========== TIMELAPSE / LIVE ========== -->
-{{/* liveChannelID が設定されていればライブ優先表示（停止中はタイムラプスに自動フォールバック） */}}
+{{/* liveChannelID が設定されていればライブ優先表示（停止中は特集動画の静止画を表示） */}}
 <section class="gd-timelapse" id="gd-timelapse">
   <div class="gd-timelapse-inner">
-    {{- with site.Params.liveChannelID }}
-    {{/* デフォルトはタイムラプス表示。ライブが実際に再生可能なときだけJSでLIVEに切替（エラー画面を訪問者に見せない） */}}
+    {{- if site.Params.liveChannelID }}
+    {{/* デフォルトは特集動画の静止画。ライブが実際に再生可能なときだけJSでLIVEに切替（エラー画面を訪問者に見せない） */}}
     <p class="gd-label" id="gdVideoLabel">FARM VIDEO</p>
     <h2 class="gd-en-title" id="gdVideoTitle" style="font-size:clamp(2.2rem,5vw,4rem);">Life in the Field</h2>
     <p class="gd-sub-title" id="gdVideoSubtitle">富士山麓の米づくり — 新米を一袋ずつ仕上げます</p>
+    {{- else }}
+    <p class="gd-label">TIMELAPSE</p>
+    <h2 class="gd-en-title" style="font-size:clamp(2.2rem,5vw,4rem);">Live from the Field</h2>
+    <p class="gd-sub-title">富士山麓 — 毎朝・毎夕 更新のタイムラプス</p>
+    {{- end }}
     <div class="gd-video-wrap">
-      {{/* 公開確認済み動画。予約時点の動画IDを指定しない。 */}}
-      <iframe
-        id="gdTimelapseIframe"
-        src="https://www.youtube.com/embed/{{ $ytID }}?rel=0"
-        title="FUJI RICE 新米を一袋ずつ仕上げます"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
+      <img id="gdFeatureImage" src="{{ "/images/season/12-rice-bags.jpg" | relURL }}" alt="袋詰めしたお米" width="1600" height="1200" loading="lazy">
+      {{- if site.Params.liveChannelID }}
       {{/* ライブ iframe（再生確認できたときのみ表示） */}}
       <iframe
         id="gdLiveIframe"
@@ -242,17 +242,22 @@
         allowfullscreen
         style="display:none;">
       </iframe>
+      {{- end }}
     </div>
+    <p class="gd-video-caption">
+      <a class="gd-btn-ghost gd-feature-link" href="{{ $featureURL }}" target="_blank" rel="noopener">特集動画をYouTubeで見る ↗</a>
+    </p>
+    {{- with site.Params.liveChannelID }}
     <p class="gd-video-caption" id="gdLiveLink" style="margin-top:0.8rem;">
       🔴 <a href="{{ site.Params.youtubeURL }}/live" target="_blank" rel="noopener">24時間ライブ配信はこちら</a>
     </p>
     <script>
     (function(){
       var live = document.getElementById("gdLiveIframe");
-      var tl   = document.getElementById("gdTimelapseIframe");
+      var featureImage = document.getElementById("gdFeatureImage");
 
       function showLive() {
-        tl.style.display   = "none";
+        featureImage.hidden = true;
         live.style.display = "";
         document.getElementById("gdVideoLabel").textContent    = "LIVE 🔴";
         document.getElementById("gdVideoTitle").textContent    = "Mt. Fuji Live Camera";
@@ -263,7 +268,7 @@
 
       // ライブ埋め込みを裏で読み込み、YouTube IFrame API で
       // 動画が実在すると確認できたときだけ表に出す。
-      // 失敗時（配信停止・埋め込みエラー等）は何もしない＝タイムラプスのまま。
+      // 失敗時（配信停止・埋め込みエラー等）は何もしない＝特集動画の静止画を表示。
       live.src = "https://www.youtube.com/embed/live_stream?channel={{ . }}"
                + "&autoplay=1&mute=1&playsinline=1&enablejsapi=1"
                + "&origin=" + encodeURIComponent(location.origin);
@@ -288,18 +293,6 @@
       };
     })();
     </script>
-    {{- else }}
-    <p class="gd-label">TIMELAPSE</p>
-    <h2 class="gd-en-title" style="font-size:clamp(2.2rem,5vw,4rem);">Live from the Field</h2>
-    <p class="gd-sub-title">富士山麓 — 毎朝・毎夕 更新のタイムラプス</p>
-    <div class="gd-video-wrap">
-      <iframe
-        src="https://www.youtube.com/embed/{{ $ytID }}?rel=0"
-        title="富士山麓タイムラプス"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-    </div>
     {{- end }}
     <p class="gd-video-caption">
       最新動画は

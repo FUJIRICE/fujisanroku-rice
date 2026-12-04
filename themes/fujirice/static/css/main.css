@@ -333,10 +333,12 @@ img { display: block; max-width: 100%; }
   margin-top: 3rem;
   border: 1px solid rgba(201, 167, 97, 0.15);
 }
-.gd-video-wrap iframe {
+.gd-video-wrap iframe,
+.gd-video-wrap img {
   position: absolute; top: 0; left: 0;
   width: 100%; height: 100%; border: 0;
 }
+.gd-video-wrap img { object-fit: cover; }
 .gd-video-caption {
   margin-top: 1.5rem;
   font-family: var(--sans);
@@ -344,6 +346,7 @@ img { display: block; max-width: 100%; }
 }
 .gd-video-caption a { color: var(--gold); border-bottom: 1px solid var(--gold-dim); }
 .gd-video-caption a:hover { border-color: var(--gold); }
+.gd-video-caption .gd-feature-link { letter-spacing: 0.04em; padding-inline: 1rem; }
 
 /* ==================== GALLERY STRIP ==================== */
 .gd-gallery-strip {

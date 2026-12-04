@@ -8,7 +8,7 @@
   {{ range slice (dict "slug" "1kg" "label" "1kg" "note" "お試し") (dict "slug" "2kg" "label" "2kg" "note" "少量") (dict "slug" "3kg" "label" "3kg" "note" "少量") (dict "slug" "4kg" "label" "4kg" "note" "少量") (dict "slug" "4kgw" "label" "4kg 小分け" "note" "2kg×2袋") (dict "slug" "5kg" "label" "5kg" "note" "初めての方に") (dict "slug" "10kg" "label" "10kg" "note" "毎日のご家庭用") (dict "slug" "10kgw" "label" "10kg 小分け" "note" "5kg×2袋") (dict "slug" "20kg" "label" "20kg" "note" "まとめ買い") (dict "slug" "30kg" "label" "30kg" "note" "2個口配送") }}
   {{ $key := printf "%s%s" $kind .slug }}
   <tr data-price-key="{{ $key }}">
-    <th scope="row">{{ .label }}</th><td>{{ .note }}</td>
+    <th scope="row">{{ .label }}</th><td>{{ if and (eq $kind "hakumai") (eq .slug "10kg") }}10kg×1袋 · {{ end }}{{ .note }}</td>
     <td>{{ partial "rice/amount.html" (dict "key" $key) }}円</td>
     <td>{{ partial "rice/amount.html" (dict "key" $key "mode" "unit") }}円</td>
     <td><a href="/go/buy/base/site/reserve/{{ $key }}" target="_blank" rel="noopener" aria-label="{{ if eq $kind "hakumai" }}白米{{ else }}玄米{{ end }}{{ .label }}をBASEで見る">商品を見る</a></td>
