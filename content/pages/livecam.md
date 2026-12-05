@@ -11,11 +11,11 @@ draft: false
 > 🌾 **令和8年産新米を販売中。お支払い確認の翌日までに発送します（当日発送できる場合もあります）。** 到着日はお届け先・配送状況により異なります。
 > 収穫を終えた今も、田んぼと富士山の景色をライブでご覧いただけます。
 
-## 📷 最新スナップショット（10分ごと更新）
+## 📷 田んぼから見た富士山（保存画像）
 
-<img src="https://raw.githubusercontent.com/FUJIRICE/fuji-live-snapshot/main/snapshot.jpg" alt="Mt. Fuji Live Camera Snapshot - FUJI RICE 富士山ライブカメラ（富士宮市・田んぼより）" style="max-width:100%;height:auto;" />
+<img src="https://raw.githubusercontent.com/FUJIRICE/fuji-live-snapshot/main/snapshot.jpg" alt="富士宮の田んぼから見た富士山の保存画像" style="max-width:100%;height:auto;" />
 
-A live snapshot of Mt. Fuji from our rice paddies in Fujinomiya, Shizuoka, Japan. Updated every 10 minutes.
+画像の最終更新は2026年9月5日です。現在の景色は下のYouTubeライブでご覧いただけます。
 
 ## 🔴 24時間ライブ配信（4K）
 
