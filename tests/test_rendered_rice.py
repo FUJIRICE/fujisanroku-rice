@@ -96,7 +96,7 @@ class RenderedRiceTest(unittest.TestCase):
             self.assertIn(f"{item['price']:,}", values)
             self.assertIn(f"{expected_unit:,}", values)
 
-    def test_all_four_savings_numbers_are_correct_and_collapsed(self):
+    def test_savings_numbers_are_correct_and_collapsed(self):
         savings = [n for n in self.reserve_dom.find_all("details") if "rice-saving" in n.attrs.get("class", "").split()]
         self.assertEqual(len(savings), 1)
         savings = savings[0]
@@ -105,6 +105,7 @@ class RenderedRiceTest(unittest.TestCase):
         text = savings.text()
         expected = {
             "hakumai10kg": 2 * self.data["base"]["hakumai5kg"]["price"] - self.data["base"]["hakumai10kg"]["price"],
+            "hakumai10kgw": 2 * self.data["base"]["hakumai5kg"]["price"] - self.data["base"]["hakumai10kgw"]["price"],
             "hakumai20kg": 4 * self.data["base"]["hakumai5kg"]["price"] - self.data["base"]["hakumai20kg"]["price"],
             "genmai10kg": 2 * self.data["base"]["genmai5kg"]["price"] - self.data["base"]["genmai10kg"]["price"],
             "genmai20kg": 4 * self.data["base"]["genmai5kg"]["price"] - self.data["base"]["genmai20kg"]["price"],
@@ -202,8 +203,12 @@ class RenderedRiceTest(unittest.TestCase):
         route = route_nodes[0]
         stores = [n for n in route.find_all("section") if "rice-store" in n.attrs.get("class", "").split()]
         self.assertEqual(len(stores), 2)
-        for store in stores:
-            self.assertEqual(len(store.find_all("a")), 1)
+        stores_by_id = {store.attrs.get("id"): store for store in stores}
+        self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 1)
+        libe = stores_by_id["libe-lineup"]
+        self.assertEqual(len(libe.find_all("a")), 2)
+        self.assertIn("https://ichiba.libecity.com/products/01KN1NTQ6P082QQVJQ60SSYJ1P", [a.attrs.get("href") for a in libe.find_all("a")])
+        self.assertIn("「5kg」と「白米」", libe.text())
         links = [n.attrs.get("href") for n in route.find_all("a") if n.attrs.get("href", "").startswith("/go/buy/")]
         self.assertEqual(len(links), 2)
         self.assertIn("/go/buy/base/site/reserve", links)

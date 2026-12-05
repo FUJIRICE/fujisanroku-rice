@@ -13,11 +13,13 @@
       <h3 id="libe-heading">リベ市場</h3>
       <p class="rice-note">税込・基本送料込み。北海道・九州・沖縄の追加送料は各商品ページをご確認ください。</p>
       <a class="rice-shop-link" href="/go/buy/libe" target="_blank" rel="noopener"><span>リベ市場でお米を選ぶ</span><span class="rice-arrow" aria-hidden="true">↗</span></a>
+      <p class="rice-note"><a href="https://ichiba.libecity.com/products/01KN1NTQ6P082QQVJQ60SSYJ1P" target="_blank" rel="noopener">リベ市場で白米5kgを買う方</a>：商品ページは白米・玄米と複数の容量が共通です。必ず<strong>「5kg」と「白米」</strong>の両方を選んでください。</p>
     </section>
   </div>
   <details class="rice-saving">
     <summary>容量ごとの価格差を確認する</summary>
-    <p>BASEの価格表で比べると、白米10kgは5kgを2袋買うより<strong>{{ partial "rice/amount.html" (dict "key" "hakumai10kg" "mode" "saving") }}円</strong>、白米20kgは5kgを4袋買うより<strong>{{ partial "rice/amount.html" (dict "key" "hakumai20kg" "mode" "saving") }}円</strong>お得です。</p>
+    <p>BASEの価格表で比べると、白米10kg（10kg×1袋）は白米5kgを単品で2袋買うより<strong>{{ partial "rice/amount.html" (dict "key" "hakumai10kg" "mode" "saving") }}円</strong>、白米20kgは5kgを4袋買うより<strong>{{ partial "rice/amount.html" (dict "key" "hakumai20kg" "mode" "saving") }}円</strong>お得です。</p>
+    <p>白米10kg小分け（5kg×2袋）は、白米5kgを単品で2袋買うより<strong>{{ partial "rice/amount.html" (dict "key" "hakumai10kgw" "mode" "saving") }}円</strong>お得です。</p>
     <p>玄米も同じ比べ方で、10kgは<strong>{{ partial "rice/amount.html" (dict "key" "genmai10kg" "mode" "saving") }}円</strong>、20kgは<strong>{{ partial "rice/amount.html" (dict "key" "genmai20kg" "mode" "saving") }}円</strong>お得です。必要な量と保管場所に合わせてお選びください。</p>
   </details>
 </section>
