@@ -14,17 +14,17 @@ class RicePricesTest(unittest.TestCase):
             cls.data = json.load(f)
 
     def test_item_counts(self):
-        self.assertEqual(len(self.data["base"]), 20)
+        self.assertEqual(len(self.data["base"]), 22)
         self.assertEqual(len(self.data["libe"]), 3)
 
     def test_prices_match_independent_fixture(self):
         base = {
             "hakumai1kg": (1490, 1), "hakumai2kg": (2200, 2), "hakumai3kg": (2650, 3), "hakumai4kg": (2930, 4),
             "hakumai4kgw": (3080, 4), "hakumai5kg": (3250, 5), "hakumai10kg": (6020, 10),
-            "hakumai10kgw": (6320, 10), "hakumai20kg": (10740, 20), "hakumai30kg": (16420, 30),
+            "hakumai10kgw": (6320, 10), "hakumai20kg": (10740, 20), "hakumai20kgw": (11280, 20), "hakumai30kg": (16420, 30),
             "genmai1kg": (1360, 1), "genmai2kg": (1990, 2), "genmai3kg": (2450, 3), "genmai4kg": (2720, 4),
             "genmai4kgw": (2860, 4), "genmai5kg": (3030, 5), "genmai10kg": (5380, 10),
-            "genmai10kgw": (5650, 10), "genmai20kg": (10530, 20), "genmai30kg": (15730, 30)
+            "genmai10kgw": (5650, 10), "genmai20kg": (10530, 20), "genmai20kgw": (11050, 20), "genmai30kg": (15730, 30)
         }
         libe = {"hakumai5kg": (2990, 5), "hakumai10kg": (5580, 10), "hakumai20kg": (9990, 20)}
         for store, fixture in (("base", base), ("libe", libe)):

@@ -86,7 +86,7 @@ class RenderedRiceTest(unittest.TestCase):
     def test_reserve_has_all_base_rows_prices_and_rounded_units(self):
         rows = re.findall(r'<tr\s+data-price-key=(?:"([^"]+)"|([^\s>]+))(.*?)</tr>', self.reserve, re.S)
         rows = [(quoted or bare, body) for quoted, bare, body in rows]
-        self.assertEqual(len(rows), 20)
+        self.assertEqual(len(rows), 22)
         self.assertEqual({key for key, _ in rows}, set(self.data["base"]))
         for key, row in rows:
             item = self.data["base"][key]
@@ -146,7 +146,7 @@ class RenderedRiceTest(unittest.TestCase):
         self.assertNotIn("open", catalog.attrs)
         self.assertEqual(catalog.attrs.get("id"), "lineup")
         table_keys = [n.attrs.get("href", "").rsplit("/", 1)[-1] for n in catalog.find_all("a") if "/go/buy/base/site/reserve/" in n.attrs.get("href", "")]
-        self.assertEqual(len(table_keys), 20)
+        self.assertEqual(len(table_keys), 22)
         self.assertEqual(set(table_keys), set(self.data["base"]))
         function_keys = set(re.findall(r'^\s+([a-z]+\d+kgw?)\s*:', self.buy_js, re.M))
         self.assertTrue(set(table_keys) <= function_keys)
@@ -215,15 +215,15 @@ class RenderedRiceTest(unittest.TestCase):
         self.assertIn("/go/buy/libe", links)
         self.assertFalse([n for n in route.find_all("a") if "rice-option" in n.attrs.get("class", "").split()])
 
-    def test_reserve_catalog_keeps_twenty_rows_and_individual_links(self):
+    def test_reserve_catalog_has_all_individual_item_links(self):
         catalog = [n for n in self.reserve_dom.find_all("details") if "rice-catalog" in n.attrs.get("class", "").split()]
         self.assertEqual(len(catalog), 1)
         catalog = catalog[0]
         self.assertNotIn("open", catalog.attrs)
         table_rows = [n for n in catalog.find_all("tr") if "data-price-key" in n.attrs]
-        self.assertEqual(len(table_rows), 20)
+        self.assertEqual(len(table_rows), 22)
         table_keys = [n.attrs.get("href", "").rsplit("/", 1)[-1] for n in catalog.find_all("a") if "/go/buy/base/site/reserve/" in n.attrs.get("href", "")]
-        self.assertEqual(len(table_keys), 20)
+        self.assertEqual(len(table_keys), 22)
         self.assertEqual(set(table_keys), set(self.data["base"]))
 
 if __name__ == "__main__":

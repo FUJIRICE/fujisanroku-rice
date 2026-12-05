@@ -9,6 +9,7 @@
     "hakumai10kg": {"price": 6020, "kg": 10},
     "hakumai10kgw": {"price": 6320, "kg": 10},
     "hakumai20kg": {"price": 10740, "kg": 20},
+    "hakumai20kgw": {"price": 11280, "kg": 20},
     "hakumai30kg": {"price": 16420, "kg": 30},
     "genmai1kg": {"price": 1360, "kg": 1},
     "genmai2kg": {"price": 1990, "kg": 2},
@@ -19,6 +20,7 @@
     "genmai10kg": {"price": 5380, "kg": 10},
     "genmai10kgw": {"price": 5650, "kg": 10},
     "genmai20kg": {"price": 10530, "kg": 20},
+    "genmai20kgw": {"price": 11050, "kg": 20},
     "genmai30kg": {"price": 15730, "kg": 30}
   },
   "libe": {
