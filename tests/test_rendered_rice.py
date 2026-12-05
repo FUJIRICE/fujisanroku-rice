@@ -160,7 +160,7 @@ class RenderedRiceTest(unittest.TestCase):
         buys = [n for n in self.home_dom.find_all("section") if n.attrs.get("id") == "rice-buy"]
         self.assertEqual(len(buys), 1)
         buy_links = [n.attrs.get("href", "") for n in buys[0].find_all("a") if n.attrs.get("href", "").startswith("/go/buy/base/site/home/")]
-        self.assertEqual([h.rsplit("/", 1)[-1] for h in buy_links], ["hakumai5kg", "hakumai10kg", "genmai5kg"])
+        self.assertEqual([h.rsplit("/", 1)[-1] for h in buy_links], ["hakumai5kg", "hakumai10kg", "hakumai10kgw", "genmai5kg"])
         for key in ("hakumai5kg", "hakumai10kg", "genmai5kg"):
             self.assertIn(f'{self.data["base"][key]["price"]:,}', buys[0].text())
         self.assertIn("https://iwatayacom.thebase.in/law", [n.attrs.get("href") for n in buys[0].find_all("a")])

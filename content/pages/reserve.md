@@ -2,7 +2,7 @@
 title: "令和8年産 新米販売"
 description: "富士山麓・富士宮で育てた令和8年産にじのきらめき。新米販売中。お支払い確認の翌日までに発送。白米はご注文後に精米してお届けします。"
 date: 2026-07-11T06:30:00+09:00
-lastmod: 2026-11-21
+lastmod: 2026-12-05
 url: /reserve/
 layout: lp
 draft: false
@@ -52,9 +52,9 @@ BASE直売所の「小分け」は、10kgは5kg×2袋、4kgは2kg×2袋でお届
 
 ### 地域別の総額を確認する商品
 
-地域別の送料を含む総額は、リベ市場の白米5kgの商品ページのみ案内しています。ほかの容量・販売所の総額は、各商品ページの表示をご確認ください。
+このページでは、リベ市場で白米5kgを選んだ場合の地域別総額の目安を案内しています。実際の総額は、販売所の商品ページで白米・玄米と容量を選んだうえでご確認ください。
 
-[リベ市場・白米5kgの商品ページ（商品ID：01KN1NTQ6P082QQVJQ60SSYJ1P）](https://ichiba.libecity.com/products/01KN1NTQ6P082QQVJQ60SSYJ1P)
+[リベ市場の商品ページ（「白米」「5kg」を選択）](https://ichiba.libecity.com/products/01KN1NTQ6P082QQVJQ60SSYJ1P)
 
 <details class="rice-catalog" id="lineup">
 <summary>容量・価格の一覧を見る</summary>

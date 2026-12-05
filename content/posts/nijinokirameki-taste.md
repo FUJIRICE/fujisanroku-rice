@@ -24,5 +24,5 @@ FUJI RICEは、静岡県富士宮市の田んぼで「にじのきらめき」�
 
 <div class="cta-box">
   <p><strong>まず試すなら5kg、毎日のご家庭用なら10kg。</strong><br>白米と玄米から選べます。</p>
-  <a href="/reserve/" class="btn btn-primary">にじのきらめきを予約する</a>
+  <a href="/reserve/" class="btn btn-primary">販売中のにじのきらめきを見る</a>
 </div>
