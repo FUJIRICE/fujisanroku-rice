@@ -206,7 +206,10 @@ class RenderedRiceTest(unittest.TestCase):
         stores_by_id = {store.attrs.get("id"): store for store in stores}
         self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 1)
         libe = stores_by_id["libe-lineup"]
-        self.assertEqual(len(libe.find_all("a")), 2)
+        self.assertEqual(len(libe.find_all("a")), 3)
+        self.assertIn("にじのきらめきの無洗米は白米と同じ価格です", libe.text())
+        self.assertIn("1・5・10・20・30kg", libe.text())
+        self.assertIn("にじのきらめきの無洗米はリベ市場で販売中。白米と同じ価格です", self.home_dom.text())
         self.assertIn("https://ichiba.libecity.com/products/01KN1NTQ6P082QQVJQ60SSYJ1P", [a.attrs.get("href") for a in libe.find_all("a")])
         self.assertIn("「5kg」と「白米」", libe.text())
         links = [n.attrs.get("href") for n in route.find_all("a") if n.attrs.get("href", "").startswith("/go/buy/")]
