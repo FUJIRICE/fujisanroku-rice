@@ -204,7 +204,7 @@ class RenderedRiceTest(unittest.TestCase):
         stores = [n for n in route.find_all("section") if "rice-store" in n.attrs.get("class", "").split()]
         self.assertEqual(len(stores), 2)
         stores_by_id = {store.attrs.get("id"): store for store in stores}
-        self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 4)
+        self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 5)
         for dom in (self.home_dom, stores_by_id["base-first"]):
             options = [n for n in dom.find_all("div") if n.attrs.get("class") == "rice-base-musenn"]
             self.assertEqual(len(options), 1)
@@ -215,6 +215,7 @@ class RenderedRiceTest(unittest.TestCase):
                     "無洗米5kg 3,250円 ↗": "https://iwatayacom.thebase.in/items/168850462",
                     "無洗米10kg 6,020円 ↗": "https://iwatayacom.thebase.in/items/168850487",
                     "無洗米20kg 10,740円 ↗": "https://iwatayacom.thebase.in/items/168850509",
+                    "無洗米30kg 16,420円 ↗": "https://iwatayacom.thebase.in/items/168861629",
                 },
             )
         libe = stores_by_id["libe-lineup"]
