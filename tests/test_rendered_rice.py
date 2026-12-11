@@ -204,7 +204,19 @@ class RenderedRiceTest(unittest.TestCase):
         stores = [n for n in route.find_all("section") if "rice-store" in n.attrs.get("class", "").split()]
         self.assertEqual(len(stores), 2)
         stores_by_id = {store.attrs.get("id"): store for store in stores}
-        self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 1)
+        self.assertEqual(len(stores_by_id["base-first"].find_all("a")), 4)
+        for dom in (self.home_dom, stores_by_id["base-first"]):
+            options = [n for n in dom.find_all("div") if n.attrs.get("class") == "rice-base-musenn"]
+            self.assertEqual(len(options), 1)
+            self.assertIn("税込・送料無料", options[0].text())
+            self.assertEqual(
+                {n.text().strip(): n.attrs["href"] for n in options[0].find_all("a")},
+                {
+                    "無洗米5kg 3,250円 ↗": "https://iwatayacom.thebase.in/items/168850462",
+                    "無洗米10kg 6,020円 ↗": "https://iwatayacom.thebase.in/items/168850487",
+                    "無洗米20kg 10,740円 ↗": "https://iwatayacom.thebase.in/items/168850509",
+                },
+            )
         libe = stores_by_id["libe-lineup"]
         self.assertEqual(len(libe.find_all("a")), 3)
         self.assertIn("にじのきらめきの無洗米は白米と同じ価格です", libe.text())

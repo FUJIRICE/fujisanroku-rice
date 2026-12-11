@@ -1,0 +1,8 @@
+<div class="rice-base-musenn" style="margin-top:1rem;">
+  <p class="rice-note"><strong>BASE直売所の無洗米</strong>（税込・送料無料）</p>
+  <ul style="display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0 0;padding:0;list-style:none;">
+    {{- range slice (dict "kg" 5 "price" "3,250" "id" "168850462") (dict "kg" 10 "price" "6,020" "id" "168850487") (dict "kg" 20 "price" "10,740" "id" "168850509") }}
+    <li><a class="rice-text-link" href="https://iwatayacom.thebase.in/items/{{ .id }}" target="_blank" rel="noopener">無洗米{{ .kg }}kg {{ .price }}円 ↗</a></li>
+    {{- end }}
+  </ul>
+</div>
