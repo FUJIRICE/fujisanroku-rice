@@ -213,7 +213,7 @@ class RenderedRiceTest(unittest.TestCase):
                 {n.text().strip(): n.attrs["href"] for n in options[0].find_all("a")},
                 {
                     "無洗米5kg 3,250円 ↗": "https://iwatayacom.thebase.in/items/168850462",
-                    "無洗米10kg 6,020円 ↗": "https://iwatayacom.thebase.in/items/168850487",
+                    "無洗米10kg 5,720円 ↗": "https://iwatayacom.thebase.in/items/168850487",
                     "無洗米20kg 10,740円 ↗": "https://iwatayacom.thebase.in/items/168850509",
                     "無洗米30kg 16,420円 ↗": "https://iwatayacom.thebase.in/items/168861629",
                 },

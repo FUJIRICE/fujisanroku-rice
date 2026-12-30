@@ -1,15 +1,15 @@
 {
   "base": {
     "hakumai1kg": {"price": 1490, "kg": 1},
-    "hakumai2kg": {"price": 2200, "kg": 2},
-    "hakumai3kg": {"price": 2650, "kg": 3},
+    "hakumai2kg": {"price": 2070, "kg": 2},
+    "hakumai3kg": {"price": 2500, "kg": 3},
     "hakumai4kg": {"price": 2930, "kg": 4},
     "hakumai4kgw": {"price": 3080, "kg": 4},
     "hakumai5kg": {"price": 3250, "kg": 5},
-    "hakumai10kg": {"price": 6020, "kg": 10},
-    "hakumai10kgw": {"price": 6320, "kg": 10},
+    "hakumai10kg": {"price": 5720, "kg": 10},
+    "hakumai10kgw": {"price": 6020, "kg": 10},
     "hakumai20kg": {"price": 10740, "kg": 20},
-    "hakumai20kgw": {"price": 11280, "kg": 20},
+    "hakumai20kgw": {"price": 11170, "kg": 20},
     "hakumai30kg": {"price": 16420, "kg": 30},
     "genmai1kg": {"price": 1360, "kg": 1},
     "genmai2kg": {"price": 1990, "kg": 2},
@@ -25,7 +25,7 @@
   },
   "libe": {
     "hakumai5kg": {"price": 2990, "kg": 5},
-    "hakumai10kg": {"price": 5580, "kg": 10},
+    "hakumai10kg": {"price": 5300, "kg": 10},
     "hakumai20kg": {"price": 9990, "kg": 20}
   }
 }
